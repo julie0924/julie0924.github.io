@@ -21,7 +21,7 @@
   --font-sans: 'IBM Plex Sans', -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
   --maxw: 700px;
-  --nav-h: 84px; /* two-row nav; the overrides below cover the widths where its rows wrap */
+  --nav-h: 106px; /* three-row nav; the overrides below cover narrower viewports */
 }
 
 @media (prefers-color-scheme: dark){
@@ -521,11 +521,12 @@ main.wrap{ padding-bottom: 72px; }
   .js-reveal main section{ opacity: 1; transform: none; transition: none; }
 }
 
-/* The nav's two rows wrap as the viewport narrows, so anchor targets need a
+/* The nav's rows wrap as the viewport narrows, so anchor targets need a
    bigger offset to clear it. Measured tallest nav across all three pages:
-   74px at 700px+, 95px from 420-680px, 116px at 400px and below. */
-@media (max-width: 690px){ :root{ --nav-h: 106px; } }
-@media (max-width: 410px){ :root{ --nav-h: 128px; } }
+   95px from 480px up (the 700px column caps how wide the nav can get),
+   116px from 360-460px, 137px at 340px and below. */
+@media (max-width: 470px){ :root{ --nav-h: 128px; } }
+@media (max-width: 350px){ :root{ --nav-h: 150px; } }
 
 /* stack the portrait above the name once the two no longer fit side by side */
 @media (max-width: 560px){
