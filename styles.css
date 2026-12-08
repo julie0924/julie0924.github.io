@@ -333,12 +333,33 @@ section[id]{ scroll-margin-top: var(--nav-h); }
   font-size: 14px;
   margin: 2px 0 8px;
 }
-.role-detail{
-  margin: 0;
-  font-size: 15px;
-  color: var(--ink-soft);
+/* bulleted role descriptions — a marked list scans far better than a run of
+   paragraphs, which read as one block */
+.detail-list{
+  margin: 9px 0 0;
+  padding-left: 0;
+  list-style: none;
+  max-width: 64ch;
 }
-.role-detail + .role-detail{ margin-top: 4px; }
+.detail-list li{
+  position: relative;
+  padding-left: 19px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 7px;
+}
+.detail-list li:last-child{ margin-bottom: 0; }
+.detail-list li::before{
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal-soft);
+}
 .course-list{
   margin: 8px 0 0;
   padding-left: 18px;
